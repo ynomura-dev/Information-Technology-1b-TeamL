@@ -11,6 +11,6 @@ def print_board(s):
                 cell = "O"
             else:
                 cell = "."
-        cells.append(cell)
+            cells.append(cell)
 
         print(" ".join(cells))
