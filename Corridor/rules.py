@@ -54,7 +54,30 @@ class State:
         else:
             cross = (r, c, 'H')
             overlap = [(r - 1, c, 'V'), (r + 1, c, 'V')]
-        return cross not in self.walls and not any(w in self.walls for w in overlap)
+        if cross in self.walls or any(w in self.walls for w in overlap):
+            return False
+        #置いたあとも両者にゴールへの道が残ること
+        self.walls.add(wall)
+        ok = self.has_path(0) and self.has_path(1)
+        self.walls.remove(wall)
+        return ok
+
+    #駒pのゴール行へ壁を避けて行く道があるか (幅優先探索。相手の駒は無視する)
+    def has_path(self, p):
+        start = self.pawns[p]
+        seen = {start}
+        queue = [start]
+        while queue:
+            r, c = queue.pop(0)
+            if r == GOAL_ROWS[p]:
+                return True
+            for dr, dc in DIRS:
+                nr, nc = r + dr, c + dc
+                if (0 <= nr < SIZE and 0 <= nc < SIZE and (nr, nc) not in seen
+                        and not self.blocked(r, c, nr, nc)):
+                    seen.add((nr, nc))
+                    queue.append((nr, nc))
+        return False
 
     #駒pが壁wallを置く。置けたらTrue、不正ならFalse
     def place_wall(self, p, wall):
