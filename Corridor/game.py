@@ -11,4 +11,9 @@ def play(players):
         if to is None:
             break
         s.move(turn, to)
+        w = s.winner()
+        if w is not None:
+            print_board(s)
+            print(f"{'XO'[w]}の勝ち!")
+            break
         turn = 1 - turn
