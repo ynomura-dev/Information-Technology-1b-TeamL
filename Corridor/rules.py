@@ -1,14 +1,10 @@
 SIZE = 9                    #盤面のサイズ,正方形の一辺長
 START = [(SIZE - 1, SIZE // 2), (0, SIZE // 2)]    #初期位置
-<<<<<<< HEAD
 DIRS = [(-1, 0), (1, 0), (0, -1), (0, 1)]    #上下左右 (行の増分, 列の増分)
-=======
->>>>>>> 08032db09c071cfb3bfbe4b750fb8e13cd43be815b68e5ab95a13e91897744b1
 
 class State:
     def __init__(self):
         self.pawns = list(START)
-<<<<<<< HEAD
 
     #駒p(0か1)が移動できるマスの一覧
     def legal_moves(self, p):
@@ -27,5 +23,3 @@ class State:
             return False
         self.pawns[p] = to
         return True
-=======
->>>>>>> 08032db09c071cfb3bfbe4b750fb8e13cd43be815b68e5ab95a13e91897744b1
