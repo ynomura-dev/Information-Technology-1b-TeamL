@@ -23,16 +23,30 @@ class State:
         return (r, left, 'V') in self.walls or (r - 1, left, 'V') in self.walls
 
     #駒p(0か1)が移動できるマスの一覧
+    #相手の駒が隣にいるときは飛び越し (正面が壁・盤端なら斜め) も含む
     def legal_moves(self, p):
         r, c = self.pawns[p]
+        opp = self.pawns[1 - p]
         moves = []
         for dr, dc in DIRS:
             nr, nc = r + dr, c + dc
-            inside = 0 <= nr < SIZE and 0 <= nc < SIZE
-            #盤外・相手の駒がいるマス・壁の向こうは不可
-            if inside and (nr, nc) not in self.pawns and not self.blocked(r, c, nr, nc):
+            if not self.can_step(r, c, nr, nc):    #盤外・壁の向こうは不可
+                continue
+            if (nr, nc) != opp:
                 moves.append((nr, nc))
+                continue
+            #隣が相手の駒: 正面に飛び越す。できなければ相手の左右のマスへ斜めに
+            if self.can_step(nr, nc, nr + dr, nc + dc):
+                moves.append((nr + dr, nc + dc))
+            else:
+                for pr, pc in DIRS:
+                    if pr * dr + pc * dc == 0 and self.can_step(nr, nc, nr + pr, nc + pc):
+                        moves.append((nr + pr, nc + pc))
         return moves
+
+    #(r, c)から隣の(nr, nc)へ、盤内で壁にふさがれず進めるか (駒は考えない)
+    def can_step(self, r, c, nr, nc):
+        return 0 <= nr < SIZE and 0 <= nc < SIZE and not self.blocked(r, c, nr, nc)
 
     #駒pをtoへ動かす。動かせたらTrue、不正な手ならFalse
     def move(self, p, to):
