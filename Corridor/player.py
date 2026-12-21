@@ -1,4 +1,4 @@
-from view_gui import show_text, get_input, forget_clicks
+from ui import UI
 
 #入力キーと移動方向 (行の増分, 列の増分)
 KEYS = {"w": (-1, 0), "s": (1, 0), "a": (0, -1), "d": (0, 1)}
@@ -6,16 +6,16 @@ KEYS = {"w": (-1, 0), "s": (1, 0), "a": (0, -1), "d": (0, 1)}
 #操作の説明 (盤面の下に出す。元の input の案内文と同じ内容)
 HELP = "w:上 s:下 a:左 d:右 wa:斜め Enter:決定 / 壁:マスの間をクリック / Esc:終了"
 
-def human(state, p):
+def human(state, p, ui: UI):
     typed = ""     #いままでに打った文字
     notice = ""    #「その手は指せません」などの知らせ
-    show_text(3, HELP)    #操作の説明は、最初に1回出せばよい
-    forget_clicks()       #ウィンドウを選ぶためのクリックなど、前のクリックを捨てる
+    ui.show_text(3, HELP)
+    ui.forget_clicks()
 
     while True:
-        show_text(0, f"{'XO'[p]}の番{notice}")    #1行目: 「Xの番」(知らせがあれば、そのあとにつく)
-        show_text(2, f"入力: {typed}_")           #3行目: 打った文字 (_ は入力中の目印)
-        key, wall = get_input()                   #キーが押されるか、クリックされるまで待つ
+        ui.show_text(0, f"{'XO'[p]}の番{notice}")
+        ui.show_text(2, f"入力: {typed}_")
+        key, wall = ui.get_input()
         notice = ""                               #知らせは1回出したら消す
 
         if key == "Click":                        #盤面がクリックされた → 壁

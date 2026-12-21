@@ -1,8 +1,6 @@
 # 画面表示と入力を扱う。
 import time
-
 from graphics import GraphWin, Rectangle, Circle, Text, Point, update, GraphicsError
-
 from rules import SIZE
 
 
