@@ -145,8 +145,8 @@ def add_text(x, y, text, size=12, color="black"):
     label = Text(Point(x, y), text)
     label.setSize(size)           #文字の大きさ
     label.setTextColor(color)     #文字の色
-    label.draw(win)
-    items.append(label)
+    label.draw(win)               #ウィンドウ win に描く
+    items.append(label)           #あとで消せるように、リストに覚えておく
 
 
 #=============================================================================
@@ -160,7 +160,7 @@ def draw_cells():
             x = cell_x(c)          #このマスの左上の座標
             y = cell_y(r)
             #左上 (x, y)、右下 (x+CELL, y+CELL) の正方形がマス
-            add_rect(x, y, x + CELL, y + CELL, CELL_COLOR)
+            add_rect(x, y, x + CELL, y + CELL, CELL_COLOR)  
 
 
 #行と列の番号を描く
@@ -225,7 +225,7 @@ def draw_pawns(s):
         #中心 (cx, cy)、半径 CELL*0.38 の円。マスの大きさの 7〜8割くらいになる
         circle = Circle(Point(cx, cy), CELL * 0.38)
         circle.setFill(PAWN_COLORS[p])       #駒pの色 (リストから p番目を取り出す)
-        circle.setOutline(PAWN_COLORS[p])
+        circle.setOutline(PAWN_COLORS[p])    #駒のふちの色
         circle.draw(win)
         items.append(circle)
         #文字列 "XO" の p番目の文字を取り出す ("XO"[0] は "X"、"XO"[1] は "O")
@@ -300,7 +300,7 @@ def click_to_wall(point):
     r = round((point.getY() - first) / PITCH)
     c = round((point.getX() - first) / PITCH)
     #クリックが、その交点を通る2本の中心線から、どれだけ離れているか
-    dy = abs(point.getY() - (first + r * PITCH))    #横の隙間の中心線から (上下のずれ)
+    dy = abs(point.getY() - (first + r * PITCH))    #横の隙間の中心線から (上下のずれ)　#absは絶対値
     dx = abs(point.getX() - (first + c * PITCH))    #縦の隙間の中心線から (左右のずれ)
     #近いほうの隙間を指している。どちらも HIT より遠ければ、マスの上なので壁ではない
     if dy <= dx and dy <= HIT:

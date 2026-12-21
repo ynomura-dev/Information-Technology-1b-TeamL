@@ -72,5 +72,5 @@ def human(state, p):
             typed = typed + " "
         elif len(key) == 1:                       #文字や数字のキー (w, a, h, 3 など)
             typed = typed + key.lower()           #大文字で打たれても小文字にそろえる
-        elif key.startswith("KP_") and key[3:].isdigit():    #テンキーの数字 ("KP_3" など)
+        elif key.startswith("KP_") and key[3:].isdigit():    #テンキーの数字 ("KP_3" など)　#startswith("KP_") キーの名前がKP_で始まっているか
             typed = typed + key[3:]
