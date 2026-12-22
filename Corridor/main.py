@@ -1,4 +1,4 @@
-from rules import State
-from view import print_board
+from game import play
+from player import human
 
-print_board(State())
+play([human, human])
