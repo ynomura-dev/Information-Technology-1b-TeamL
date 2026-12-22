@@ -50,6 +50,14 @@ Various attributes of graphical objects can be set such as
 outline-color, fill-color and line-width. Graphical objects also
 support moving and hiding for animation effects.
 
+<<<<<<< HEAD
+=======
+The library also provides a very simple class for pixel-based image
+manipulation, Pixmap. A pixmap can be loaded from a file and displayed
+using an Image object. Both getPixel and setPixel methods are provided
+for manipulating the image.
+
+>>>>>>> 6756a528b97fc8c55ed50aad3adab058f8420a4821d551d577b15d24a312cb03
 DOCUMENTATION: For complete documentation, see Chapter 4 of "Python
 Programming: An Introduction to Computer Science" by John Zelle,
 published by Franklin, Beedle & Associates.  Also see
@@ -160,7 +168,11 @@ import time, os, sys
 try:  # import as appropriate for 2.x vs. 3.x
    import tkinter as tk
 except:
+<<<<<<< HEAD
    import tkinter as tk
+=======
+   import Tkinter as tk
+>>>>>>> 6756a528b97fc8c55ed50aad3adab058f8420a4821d551d577b15d24a312cb03
 
 
 ##########################################################################
