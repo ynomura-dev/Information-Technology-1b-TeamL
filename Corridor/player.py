@@ -15,11 +15,11 @@ def human(state, p, ui: UI):
     while True:
         ui.show_text(0, f"{'XO'[p]}の番{notice}")
         ui.show_text(2, f"入力: {typed}_")
-        key, wall = ui.get_input()
+        key, position = ui.get_input()
         notice = ""                               #知らせは1回出したら消す
 
         if key == "Click":                        #盤面がクリックされた → 壁
-            #wall は、クリックした場所の壁 (壁の場所でなければ None)
+            wall = ui.position_to_wall(position)  #wall は、クリックした場所の壁 (壁の場所でなければ None)
             if wall is not None and state.can_place_wall(p, wall):    #ルール上、置ける壁なら
                 return ("wall", wall)
             notice = "  その手は指せません"
